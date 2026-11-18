@@ -1,4 +1,5 @@
 class Movie {
+  String get formattedPrice => '£${ticketPrice.toStringAsFixed(2)}';
   final String id;
   final String title;
   final String synopsis;

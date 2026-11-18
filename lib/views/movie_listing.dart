@@ -87,7 +87,7 @@ class _MovieListingState extends State<MovieListing> {
                 ],
               ),
 
-              Text('Adult (£${widget.movie.ticketPrice.toStringAsFixed(2)})'),
+              Text('Adult (${widget.movie.formattedPrice})'),
 
               const SizedBox(height: 16),
 
