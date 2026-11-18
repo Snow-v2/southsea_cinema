@@ -40,32 +40,25 @@ class _MovieListingState extends State<MovieListing> {
                 style: cinemaHeaderStyle,
               ),
               const SizedBox(height: 16),
-
               Image.asset(
                 widget.movie.posterImagePath,
                 height: 300,
                 fit: BoxFit.contain,
               ),
               const SizedBox(height: 16),
-
               const Text('Southsea Cinema Room 3'),
               const SizedBox(height: 8),
-
               Text('Showtime: ${widget.movie.screeningTime}'),
               const SizedBox(height: 16),
-
               Text(widget.movie.synopsis),
               const SizedBox(height: 16),
-
               const Text(
                 'Please note that Discounts/Membership Benefits '
                 'will be applied at checkout after you have selected your tickets.',
               ),
               const SizedBox(height: 8),
-
               const Text('Select quantities (up to 5 in total)'),
               const SizedBox(height: 16),
-
               DropdownMenu<int>(
                 initialSelection: ticketQuantity,
                 onSelected: (int? value) {
@@ -74,7 +67,6 @@ class _MovieListingState extends State<MovieListing> {
                       ticketQuantity = value;
                       bookingMessage = '';
                     });
-                    print('Tickets selected: $ticketQuantity');
                   }
                 },
                 dropdownMenuEntries: [
@@ -86,22 +78,17 @@ class _MovieListingState extends State<MovieListing> {
                   DropdownMenuEntry(value: 5, label: '5'),
                 ],
               ),
-
               Text('Adult (${widget.movie.formattedPrice})'),
-
               const SizedBox(height: 16),
-
               ElevatedButton(
                 onPressed: () {
                   setState(() {
                     bookingMessage =
                         'Added $ticketQuantity tickets to your order.';
                   });
-                  print(bookingMessage);
                 },
                 child: const Text('Add to Order'),
               ),
-
               Text(bookingMessage),
             ],
           ),

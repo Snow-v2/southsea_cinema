@@ -6,7 +6,8 @@ class MovieRepository {
       Movie(
         id: '1',
         title: 'Rush Hour',
-        synopsis: 'Two cops from different cultures, who cannot stand each other, team up to save the kidnapped 11-year-old daughter of a diplomat.',
+        synopsis:
+            'Two cops from different cultures, who cannot stand each other, team up to save the kidnapped 11-year-old daughter of a diplomat.',
         ageRating: 'PG-13',
         screeningTime: 'Friday 7:00 PM',
         ticketPrice: 7.50,
@@ -15,7 +16,8 @@ class MovieRepository {
       Movie(
         id: '2',
         title: 'Tropic Thunder',
-        synopsis: 'Through a series of freak occurrences, a group of actors shooting a big-budget war movie are forced to become the soldiers they are portraying.',
+        synopsis:
+            'Through a series of freak occurrences, a group of actors shooting a big-budget war movie are forced to become the soldiers they are portraying.',
         ageRating: '15',
         screeningTime: 'Saturday 6:00 PM',
         ticketPrice: 7.50,
@@ -24,7 +26,8 @@ class MovieRepository {
       Movie(
         id: '3',
         title: 'Dune: Part Two',
-        synopsis: 'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the universe, he must prevent a terrible future only he can foresee.',
+        synopsis:
+            'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the universe, he must prevent a terrible future only he can foresee.',
         ageRating: 'PG-13',
         screeningTime: 'Sunday 8:00 PM',
         ticketPrice: 7.50,
@@ -32,12 +35,13 @@ class MovieRepository {
       ),
     ];
   }
+
   Movie? getMovieById(String id) {
-  for (final movie in getMovies()) {
-    if (movie.id == id) {
-      return movie;
+    for (final movie in getMovies()) {
+      if (movie.id == id) {
+        return movie;
+      }
     }
+    return null;
   }
-  return null;
-}
 }
