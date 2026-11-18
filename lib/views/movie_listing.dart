@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
 class MovieListing extends StatefulWidget {
-  const MovieListing({super.key});
+  final Movie movie;
+
+  const MovieListing({
+    super.key,
+    required this.movie,
+  });
 
   @override
   State<MovieListing> createState() => _MovieListingState();
@@ -23,62 +29,84 @@ class _MovieListingState extends State<MovieListing> {
         elevation: 0,
       ),
       drawer: const NavDrawer(),
-      body: Container(
+      body: SingleChildScrollView(
+        child: Container(
+          padding: const EdgeInsets.all(16.0),
           child: Column(
-        children: [
-          const Text('Rush Hour (1998) (PG-13)'),
-          const SizedBox(height: 16),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${widget.movie.title} (${widget.movie.ageRating})',
+                style: cinemaHeaderStyle,
+              ),
+              const SizedBox(height: 16),
 
-          const Text('Two cops from different cultures, who cannot stand each other, team up to save the kidnapped 11-year-old daughter of a diplomat.'),
-          const SizedBox(height: 16),
+              Image.asset(
+                widget.movie.posterImagePath,
+                height: 300,
+                fit: BoxFit.contain,
+              ),
+              const SizedBox(height: 16),
 
-          const Text('Southsea Cinema Room 3'),
-          const SizedBox(height: 8),
+              const Text('Southsea Cinema Room 3'),
+              const SizedBox(height: 8),
 
-          const Text('Showtime: Friday October 9th 2026, 7:00 PM to 8:38 PM'),
-          const SizedBox(height: 16),
+              Text('Showtime: ${widget.movie.screeningTime}'),
+              const SizedBox(height: 16),
 
-          const Text('Please note that Discounts/ Membership Benefits will be applied at checkout after you have slected your tickets.'),
-          const SizedBox(height: 8),
+              Text(widget.movie.synopsis),
+              const SizedBox(height: 16),
 
-          const Text('select quantities (up to 5 in total)'),
-          const SizedBox(height: 16),
+              const Text(
+                'Please note that Discounts/Membership Benefits '
+                'will be applied at checkout after you have selected your tickets.',
+              ),
+              const SizedBox(height: 8),
 
-          DropdownMenu<int>(
-            initialSelection: ticketQuantity,
-            onSelected: (int? value) {
-              if (value != null) {
-                setState(() {
-                  ticketQuantity = value;
-                  bookingMessage = '';
-                  
-                });
-                print('Tickets selected: $ticketQuantity');
-              }
-            },
-            dropdownMenuEntries: [
-              DropdownMenuEntry(value: 1, label: '1'),
-              DropdownMenuEntry(value: 2, label: '2'),
-              DropdownMenuEntry(value: 3, label: '3'),
-              DropdownMenuEntry(value: 4, label: '4'),
-              DropdownMenuEntry(value: 5, label: '5'),              
+              const Text('Select quantities (up to 5 in total)'),
+              const SizedBox(height: 16),
+
+              DropdownMenu<int>(
+                initialSelection: ticketQuantity,
+                onSelected: (int? value) {
+                  if (value != null) {
+                    setState(() {
+                      ticketQuantity = value;
+                      bookingMessage = '';
+                    });
+                    print('Tickets selected: $ticketQuantity');
+                  }
+                },
+                dropdownMenuEntries: [
+                  DropdownMenuEntry(value: 0, label: '0'),
+                  DropdownMenuEntry(value: 1, label: '1'),
+                  DropdownMenuEntry(value: 2, label: '2'),
+                  DropdownMenuEntry(value: 3, label: '3'),
+                  DropdownMenuEntry(value: 4, label: '4'),
+                  DropdownMenuEntry(value: 5, label: '5'),
+                ],
+              ),
+
+              Text('Adult (£${widget.movie.ticketPrice.toStringAsFixed(2)})'),
+
+              const SizedBox(height: 16),
+
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    bookingMessage =
+                        'Added $ticketQuantity tickets to your order.';
+                  });
+                  print(bookingMessage);
+                },
+                child: const Text('Add to Order'),
+              ),
+
+              Text(bookingMessage),
             ],
           ),
-          const Text('Adult (£7.50)'),
-
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              setState(() {
-                bookingMessage = 'Added $ticketQuantity tickets to your order.';
-              });
-              print(bookingMessage);
-            },
-            child: const Text('Add to Order'),
-          ),
-          Text(bookingMessage),
-        ],
-      )),
+        ),
+      ),
     );
   }
 }

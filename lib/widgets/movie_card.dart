@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/views/movie_listing.dart';
 
 class MovieCard extends StatelessWidget {
   final Movie movie;
@@ -32,9 +33,7 @@ class MovieCard extends StatelessWidget {
                   height: 160,
                   fit: BoxFit.cover,
                 ),
-
                 const SizedBox(width: 16),
-
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,18 +42,14 @@ class MovieCard extends StatelessWidget {
                         movie.title,
                         style: cinemaHeaderStyle,
                       ),
-
                       const SizedBox(height: 8),
-
                       Text(
                         'Age Rating: ${movie.ageRating}',
                         style: const TextStyle(
                           color: cinemaFontMuted,
                         ),
                       ),
-
                       const SizedBox(height: 8),
-
                       Text(
                         movie.synopsis,
                         style: const TextStyle(
@@ -66,9 +61,7 @@ class MovieCard extends StatelessWidget {
                 ),
               ],
             ),
-
             const SizedBox(height: 16),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -78,10 +71,16 @@ class MovieCard extends StatelessWidget {
                     color: cinemaFontMuted,
                   ),
                 ),
-
                 ElevatedButton(
                   onPressed: () {
-                    print('Booking selected: ${movie.title}');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return MovieListing(movie: movie);
+                        },
+                      ),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: cinemaBrand,
