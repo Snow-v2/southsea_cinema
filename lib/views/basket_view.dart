@@ -98,10 +98,13 @@ class _BasketViewState extends State<BasketView> {
                 const Divider(),
                 _priceRow('Total due', totalDue, isTotal: true),
                 const SizedBox(height: 16),
-
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
                       Navigator.pop(context);
                     },
@@ -109,14 +112,32 @@ class _BasketViewState extends State<BasketView> {
                   ),
                 ),
                 const SizedBox(height: 8),
-
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: () {
+                      if (basket.items.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Your basket is empty.'),
+                          ),
+                        );
+                        return;
+                      }
+
+                      setState(() {
+                        basket.clearBasket();
+                      });
+
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Checkout is not available yet.'),
+                          content: Text(
+                            'Checkout complete. Your basket has been cleared.',
+                          ),
                         ),
                       );
                     },

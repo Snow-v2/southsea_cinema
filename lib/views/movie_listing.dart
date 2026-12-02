@@ -93,7 +93,8 @@ class _MovieListingState extends State<MovieListing> {
                   );
 
                   setState(() {
-                    bookingMessage = 'Added $ticketQuantity tickets to your order.';
+                    bookingMessage =
+                        'Added $ticketQuantity tickets to your order.';
                   });
                 },
               ),

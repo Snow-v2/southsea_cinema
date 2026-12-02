@@ -71,13 +71,11 @@ class _SettingsViewState extends State<SettingsView> {
                 hintText: 'Enter your address',
                 border: OutlineInputBorder(),
               ),
-              validator: (value) =>
-                  value == null || value.trim().isEmpty
-                      ? 'Please enter your address'
-                      : null,
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Please enter your address'
+                  : null,
             ),
             const SizedBox(height: 20),
-
             Text(
               'Email address',
               style: Theme.of(context).textTheme.titleMedium,
@@ -101,7 +99,6 @@ class _SettingsViewState extends State<SettingsView> {
               },
             ),
             const SizedBox(height: 20),
-
             Text(
               'Patron number',
               style: Theme.of(context).textTheme.titleMedium,
@@ -115,7 +112,6 @@ class _SettingsViewState extends State<SettingsView> {
               ),
             ),
             const SizedBox(height: 24),
-
             Text(
               'Preferences',
               style: Theme.of(context).textTheme.titleLarge,
@@ -127,7 +123,7 @@ class _SettingsViewState extends State<SettingsView> {
                 style: TextStyle(color: Colors.white),
               ),
               value: _receiveNews,
-              activeColor: Colors.white,
+              activeThumbColor: Colors.white,
               activeTrackColor: Colors.blueGrey,
               onChanged: (value) {
                 setState(() {
@@ -136,7 +132,6 @@ class _SettingsViewState extends State<SettingsView> {
               },
             ),
             const SizedBox(height: 24),
-
             Row(
               children: [
                 Expanded(
@@ -148,6 +143,10 @@ class _SettingsViewState extends State<SettingsView> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Colors.white,
+                    ),
                     onPressed: _saveSettings,
                     child: const Text('Save Settings'),
                   ),
