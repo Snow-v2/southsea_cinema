@@ -1,6 +1,7 @@
 import 'package:southsea_cinema/models/basket_item.dart';
 
 class BasketRepository {
+  static final BasketRepository instance = BasketRepository();
   final List<BasketItem> _items = [];
 
   List<BasketItem> get items => List.unmodifiable(_items);
