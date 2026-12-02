@@ -6,6 +6,8 @@ void main() {
   testWidgets('Home page displays movies and booking buttons',
       (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+
+    // Wait for the movies to load from the JSON asset.
     await tester.pumpAndSettle();
 
     expect(find.text(appTitle), findsOneWidget);
