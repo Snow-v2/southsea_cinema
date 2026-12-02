@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('Movie repository tests', () {
     final repository = MovieRepository();
 
@@ -25,6 +27,16 @@ void main() {
       final movie = repository.getMovieById('99');
 
       expect(movie, isNull);
+    });
+
+    test('Loads every movie from the JSON asset', () async {
+      final movies = await repository.loadMoviesFromAsset();
+
+      expect(movies.length, 3);
+      expect(
+        movies.map((movie) => movie.title).toList(),
+        ['Rush Hour', 'Tropic Thunder', 'Dune: Part Two'],
+      );
     });
   });
 }
